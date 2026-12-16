@@ -1,0 +1,23 @@
+{
+  "images": 1342,
+  "counts": {
+    "healthy": 142,
+    "leaf_miner": 253,
+    "leaf_rust": 465,
+    "phoma": 346,
+    "brown_eye_spot": 136
+  },
+  "val_top1_float": 0.6157,
+  "val_top1_int8": 0.6082,
+  "train_top1_int8": 0.6499,
+  "val_advise_coverage": 0.8993,
+  "val_selective_accuracy": 0.6224,
+  "conf_min": 0.55,
+  "margin_min": 0.08,
+  "proto_max": 52.1403,
+  "parameters": 990,
+  "int8_bytes": 985,
+  "final_loss": 0.7141,
+  "skipped_mixed_stress": "code 5, more than one symptom",
+  "note": "The zip has no central directory. One truncated jpeg was skipped. Coffee berry disease is not in BRACOL."
+}

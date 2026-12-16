@@ -1,0 +1,245 @@
+{
+  "crop": "arabica_coffee",
+  "region_note": "Written for Ethiopian coffee blocks. Confirm every spray with the local agriculture office. Labels and registered products change.",
+  "disclaimer": "Educational summary of common extension practice. It is not a personal prescription and it does not replace a visit from an extension agent.",
+  "cards": [
+    {
+      "id": "healthy",
+      "name_en": "Healthy coffee",
+      "name_am": "ጤናማ ቡና",
+      "pathogen_en": "No pathogen suggested",
+      "pathogen_am": "በሽታ አልታየም",
+      "severity": "none",
+      "signs_en": [
+        "The leaf is evenly green, with no orange dust on the underside.",
+        "Berries are smooth, without dark sunken scars.",
+        "Held up to the light, the leaf has no pale winding trail."
+      ],
+      "signs_am": [
+        "ቅጠሉ እኩል አረንጓዴ ነው። ከታች ብርቱካናማ ዱቄት የለውም።",
+        "የቡና ፍሬ ለስላሳ ነው። ጠቆር ያለ የሰመጠ ቁስል የለበትም።",
+        "ቅጠሉን ወደ ብርሃን ስታነሣው የገረጠ አዙሪት መንገድ አይታይም።"
+      ],
+      "organic_en": [
+        "Do not spray a healthy tree.",
+        "Write down the block and look again in two weeks, especially after rain.",
+        "Keep shade moderate so leaves dry, and pull weeds away from the trunk."
+      ],
+      "organic_am": [
+        "ጤናማ ዛፍ ላይ መድሃኒት አትርጭ።",
+        "የእርሻውን ክፍል መዝግብ። በተለይ ከዝናብ በኋላ ከሁለት ሳምንት በኋላ እንደገና ተመልከት።",
+        "ቅጠል እንዲደርቅ ጥላው መካከለኛ ይሁን። ከግንዱ አጠገብ ያለ አረም አውጣ።"
+      ],
+      "chemical_en": [
+        "No fungicide and no insecticide."
+      ],
+      "chemical_am": [
+        "የፈንገስ መድሃኒትም የነፍሳት መድሃኒትም አያስፈልግም።"
+      ],
+      "safety_en": "If the tree later drops leaves or the berries scar, scan again or call the extension agent.",
+      "safety_am": "ቅጠል ቢረግፍ ወይም ፍሬው ቢቆስል እንደገና ቅኝት አድርግ ወይም የግብርና ባለሙያውን ጥሪ አድርግ።"
+    },
+    {
+      "id": "leaf_rust",
+      "name_en": "Coffee leaf rust",
+      "name_am": "የቡና ቅጠል ዝገት",
+      "pathogen_en": "Hemileia vastatrix",
+      "pathogen_am": "ሄሚሊያ ቫስታትሪክስ",
+      "severity": "high",
+      "signs_en": [
+        "Orange or yellow powder sits on the underside of the leaf.",
+        "The upper side shows pale yellow patches before the leaf drops.",
+        "A heavy attack strips the tree and starves the next crop."
+      ],
+      "signs_am": [
+        "በቅጠሉ ስር ብርቱካናማ ወይም ቢጫ ዱቄት ይታያል።",
+        "ከቅጠሉ በላይ ፈዛዛ ቢጫ ነጠብጣብ ይወጣል፣ ከዚያም ቅጠሉ ይረግፋል።",
+        "ከባድ ጥቃት ዛፉን ቅጠል አልባ ያደርጋል እና የሚቀጥለውን ምርት ያሳጣል።"
+      ],
+      "organic_en": [
+        "Open the canopy. Remove water shoots and branches that cross, so leaves dry after rain.",
+        "Collect fallen infected leaves and carry them out of the plot.",
+        "Keep shade moderate. Very deep shade holds moisture and favors rust.",
+        "When you replant, ask for a rust-tolerant variety that your local office recommends."
+      ],
+      "organic_am": [
+        "የቅጠሉን ሽፋን ክፈት። ከዝናብ በኋላ ቅጠል እንዲደርቅ የውሃ ቡቃያና የተጠላለፉ ቅርንጫፎችን ቁረጥ።",
+        "የተበከሉ የረገፉ ቅጠሎችን ሰብስበህ ከእርሻው አውጣ።",
+        "ጥላው መካከለኛ ይሁን። በጣም ጥልቅ ጥላ እርጥበት ይዞ ዝገትን ይረዳል።",
+        "ድጋሚ ስትተክል የአካባቢህ ጽሕፈት ቤት የሚመክረውን ዝገትን የሚቋቋም ዝርያ ጠይቅ።"
+      ],
+      "chemical_en": [
+        "Where a copper fungicide is registered for coffee, spray it as a protectant before the rains, at the rate printed on the label.",
+        "Do not raise the dose because the tree looks bad. Extra copper does not restore a leaf that is already destroyed.",
+        "Honor the pre-harvest interval. Keep people, animals, and streams away from the spray."
+      ],
+      "chemical_am": [
+        "ለቡና የተመዘገበ የመዳብ ፈንገስ መድሃኒት ካለ ከዝናብ በፊት በመለያው በተጻፈው መጠን እንደ መከላከያ ረጭ።",
+        "ዛፉ ስለታመመ መጠኑን አትጨምር። ተጨማሪ መዳብ የተበላሸ ቅጠልን አይመልስም።",
+        "እስከ ምርት ያለውን የቆይታ ጊዜ ጠብቅ። ሰው፣ እንስሳ እና ወንዝ ከመርጫው ይራቁ።"
+      ],
+      "safety_en": "Wear a long sleeve, wash skin with soap, and do not store mixed spray in a drink bottle.",
+      "safety_am": "ረጅም እጅጌ ይልበሱ። ቆዳን በሳሙና ታጠቡ። የተቀላቀለ መድሃኒትን በመጠጥ ጠርሙስ አታስቀምጡ።"
+    },
+    {
+      "id": "berry_disease",
+      "name_en": "Coffee berry disease",
+      "name_am": "የቡና ፍሬ በሽታ",
+      "pathogen_en": "Colletotrichum kahawae",
+      "pathogen_am": "ኮሌቶትሪኩም ካሃዋይ",
+      "severity": "high",
+      "signs_en": [
+        "Green berries show small dark sunken scars.",
+        "Scars grow, the berry blackens, and it drops.",
+        "Flowers and young fruit are the usual way in."
+      ],
+      "signs_am": [
+        "አረንጓዴ ፍሬ ላይ ትንሽ ጠቆር ያለ የሰመጠ ቁስል ይታያል።",
+        "ቁስሉ እየሰፋ ፍሬው ጠቆር ብሎ ይረግፋል።",
+        "በሽታው ብዙ ጊዜ በአበባ እና በለጋ ፍሬ በኩል ይገባል።"
+      ],
+      "organic_en": [
+        "Strip mummified berries from the tree and from the ground before the next flowering.",
+        "Prune so air moves through the head. Do not leave overlapping thickets.",
+        "Pick ripe cherries often so diseased fruit does not sit on the tree."
+      ],
+      "organic_am": [
+        "የቀጣዩ አበባ ወቅት ከመድረሱ በፊት የደረቁ የሙሚ ፍሬዎችን ከዛፉ እና ከመሬት ላይ አውጣ።",
+        "አየር እንዲያልፍ ቅርንጫፍ ቀንስ። የተጣበቀ ቁጥቋጦ አትተው።",
+        "የበሰለ ፍሬን በተደጋጋሚ ቀጥፍ። የታመመ ፍሬ በዛፉ ላይ አይቅር።"
+      ],
+      "chemical_en": [
+        "Use only a fungicide that is registered for coffee berry disease, at the label rate, timed to flowering as the local office directs.",
+        "Copper on its own is often too weak for this disease. Ask which product is registered now.",
+        "Spray the fruiting wood. A spray that only wets the upper leaves misses the berries."
+      ],
+      "chemical_am": [
+        "ለዚህ በሽታ የተመዘገበ ፈንገስ መድሃኒት ብቻ በመለያው መጠን ተጠቀም። የመርጨት ጊዜውን የአካባቢው ጽሕፈት ቤት ይንገር።",
+        "መዳብ ብቻውን ለዚህ በሽታ ብዙ ጊዜ አይበቃም። አሁን የተመዘገበውን ምርት ጠይቅ።",
+        "ፍሬ በሚያፈራው እንጨት ላይ ርጭ። የላይኛውን ቅጠል ብቻ የረጠበ መርጫ ፍሬውን አያገኝም።"
+      ],
+      "safety_en": "Keep the waiting period before harvest. Wash hands before you pick cherries.",
+      "safety_am": "ምርት ከመሰብሰብህ በፊት ያለውን የቆይታ ጊዜ ጠብቅ። ፍሬ ከመቅጠፍህ በፊት እጅህን ታጠብ።"
+    },
+    {
+      "id": "brown_eye_spot",
+      "name_en": "Brown eye spot",
+      "name_am": "ቡናማ የዓይን ነጠብጣብ",
+      "pathogen_en": "Cercospora coffeicola",
+      "pathogen_am": "ሴርኮስፖራ ኮፊኮላ",
+      "severity": "medium",
+      "signs_en": [
+        "Round brown spots with a pale gray center, like a small eye.",
+        "Spots are more common on weak trees and on leaves in full sun.",
+        "A yellow halo can ring the spot."
+      ],
+      "signs_am": [
+        "ክብ ቡናማ ነጠብጣብ መካከሉ ፈዛዛ ግራጫ ነው። እንደ ትንሽ ዓይን ይመስላል።",
+        "ነጠብጣቡ በደካማ ዛፍ እና በሙሉ ፀሐይ ባለ ቅጠል ላይ በብዛት ይታያል።",
+        "በነጠብጣቡ ዙሪያ ቢጫ አክሊል ሊኖር ይችላል።"
+      ],
+      "organic_en": [
+        "Restore shade if the block sits in full sun all day.",
+        "Mulch and feed the soil. This spot favors hungry trees.",
+        "On a small plot, remove the worst leaves and take them out of the field."
+      ],
+      "organic_am": [
+        "እርሻው ቀኑን ሙሉ ፀሐይ ላይ ከሆነ ጥላ መልስ።",
+        "አፈሩን ሸፍን እና መገብ። ይህ ነጠብጣብ የተራበ ዛፍን ይወዳል።",
+        "በትንሽ እርሻ በጣም የተበከለውን ቅጠል ቆርጠህ ከእርሻው አውጣ።"
+      ],
+      "chemical_en": [
+        "A registered copper spray can slow new spots. Use the label rate.",
+        "Spray without fixing shade and soil, and the spot returns.",
+        "Do not mix products unless the label says the mix is allowed."
+      ],
+      "chemical_am": [
+        "የተመዘገበ የመዳብ መርጫ አዲስ ነጠብጣብን ሊቀንስ ይችላል። የመለያውን መጠን ተጠቀም።",
+        "ጥላና አፈር ሳታስተካክል ብትረጭ ነጠብጣቡ ይመለሳል።",
+        "መለያው ካልፈቀደ በስተቀር መድሃኒቶችን አትቀላቅል።"
+      ],
+      "safety_en": "Copper is still a pesticide. Keep it off skin and out of drinking water.",
+      "safety_am": "መዳብ ፀረ ተባይ ነው። ከቆዳ እና ከመጠጥ ውሃ አርቅው።"
+    },
+    {
+      "id": "leaf_miner",
+      "name_en": "Coffee leaf miner",
+      "name_am": "የቡና ቅጠል ቆፋሪ",
+      "pathogen_en": "Leucoptera coffeella, a small moth larva",
+      "pathogen_am": "ሉኮፕቴራ ኮፊኤላ፣ የትንሽ የእሳት እራት እጭ",
+      "severity": "medium",
+      "signs_en": [
+        "Pale winding trails sit inside the leaf, not on the surface.",
+        "The mined patch later turns brown and can crack.",
+        "Hold the leaf to the light. A rust spot is powder. A miner trail is a tunnel."
+      ],
+      "signs_am": [
+        "ፈዛዛ አዙሪት መንገድ በቅጠሉ ውስጥ ነው፣ ከላዩ ላይ አይደለም።",
+        "የተቆፈረው ቦታ ቆይቶ ቡናማ ሆኖ ሊሰነጠቅ ይችላል።",
+        "ቅጠሉን ወደ ብርሃን አንሣ። የዝገት ምልክት ዱቄት ነው። የቆፋሪ መንገድ ዋሻ ነው።"
+      ],
+      "organic_en": [
+        "On a small plot, pick the worst mined leaves and destroy them.",
+        "Do not spray the whole farm because a few leaves are mined.",
+        "Leave the wasps that parasitize the miner. A blanket insecticide removes them."
+      ],
+      "organic_am": [
+        "በትንሽ እርሻ በጣም የተቆፈሩትን ቅጠሎች ቀጥፈህ አጥፋ።",
+        "ጥቂት ቅጠል ተቆፍሯል ብለህ እርሻውን ሙሉ አትርጭ።",
+        "ቆፋሪውን የሚበሏቸው ተፈጥሯዊ ጠላቶች ይቆዩ። ሰፊ ፀረ ነፍሳት እነሱንም ይገድላል።"
+      ],
+      "chemical_en": [
+        "Spray an insecticide only after the local office confirms leaf miner and names a product registered for coffee.",
+        "Spot-treat the worst trees. A whole-farm spray is how this pest gets worse next season.",
+        "Follow the label interval before harvest."
+      ],
+      "chemical_am": [
+        "የአካባቢው ጽሕፈት ቤት ቅጠል ቆፋሪ መሆኑን ካረጋገጠ እና ለቡና የተመዘገበ ምርት ከነገረ በኋላ ብቻ ፀረ ነፍሳት ርጭ።",
+        "በጣም የተጠቁትን ዛፎች ብቻ ዳስ። እርሻውን ሙሉ መርጨት በሚቀጥለው ወቅት ተባዩን ያባብሰዋል።",
+        "ምርት ከመሰብሰብ በፊት ያለውን የመለያ ጊዜ ጠብቅ።"
+      ],
+      "safety_en": "Insecticide is the last step. Keep containers locked away from children, and never store mix in a food jar.",
+      "safety_am": "ፀረ ነፍሳት የመጨረሻ እርምጃ ነው። ማሸጊያውን ከልጆች ዘግተህ አስቀምጥ። ድብልቁን በምግብ ማሰሮ አታስቀምጥ።"
+    },
+    {
+      "id": "phoma",
+      "name_en": "Phoma leaf spot",
+      "name_am": "የፎማ ቅጠል ነጠብጣብ",
+      "pathogen_en": "Phoma costaricensis and related Phoma fungi",
+      "pathogen_am": "ፎማ ኮስታሪሴንሲስ እና ተመሳሳይ ፎማ ፈንገሶች",
+      "severity": "medium",
+      "signs_en": [
+        "Dark brown spots form on the leaf, often with a lighter ring.",
+        "A young leaf can blacken at the tip and drop.",
+        "Phoma is a dark spot. Rust is orange powder on the underside."
+      ],
+      "signs_am": [
+        "ጨለማ ቡናማ ነጠብጣብ በቅጠሉ ላይ ይታያል። ብዙ ጊዜ ዙሪያው ቀለል ይላል።",
+        "ወጣት ቅጠል ጫፉ ጠቅሮ ሊረግፍ ይችላል።",
+        "ፎማ ጨለማ ነጠብጣብ ነው። ዝገት ከቅጠሉ ስር ብርቱካናማ ዱቄት ነው።"
+      ],
+      "organic_en": [
+        "On a small plot, pick the worst spotted leaves and take them off the block.",
+        "Keep shade moderate so leaves dry after rain.",
+        "Do not spray a healthy tree because a neighbor has spots."
+      ],
+      "organic_am": [
+        "በትንሽ እርሻ በጣም የተበላሹትን ቅጠሎች ቀጥፈህ ከእርሻው አውጣ።",
+        "ከዝናብ በኋላ ቅጠል እንዲደርቅ ጥላው መካከለኛ ይሁን።",
+        "ጎረቤት ቅጠል ስላለው ጤናማ ዛፍ ላይ አትርጭ።"
+      ],
+      "chemical_en": [
+        "Spray a fungicide only after the local office confirms phoma and names a product registered for coffee.",
+        "Use the label rate. This guide does not invent a dose.",
+        "Follow the label interval before harvest."
+      ],
+      "chemical_am": [
+        "የአካባቢው ጽሕፈት ቤት ፎማ መሆኑን ካረጋገጠ እና ለቡና የተመዘገበ መድሃኒት ከነገረ በኋላ ብቻ ርጭ።",
+        "የመለያውን መጠን ተጠቀም። ይህ መመሪያ መጠን አይገምትም።",
+        "ምርት ከመሰብሰብ በፊት ያለውን የመለያ ጊዜ ጠብቅ።"
+      ],
+      "safety_en": "Keep the spray off skin and out of drinking water. Store the container locked away from children.",
+      "safety_am": "መርጫውን ከቆዳ እና ከመጠጥ ውሃ አርቅ። ማሸጊያውን ከልጆች ዘግተህ አስቀምጥ።"
+    }
+  ]
+}

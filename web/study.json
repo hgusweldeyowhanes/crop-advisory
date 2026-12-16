@@ -1,0 +1,820 @@
+{
+  "primary": {
+    "baseline": "lab_argmax",
+    "gated": "lab_gated",
+    "shipped": "lab_gated_int8",
+    "fptr_baseline": 0.8434,
+    "fptr_gated": 0.0,
+    "fptr_reduction": 0.8434,
+    "ood_rejection_baseline": 0.0,
+    "ood_rejection_gated": 1.0,
+    "lab_top1": 0.9778,
+    "field_top1": 0.3167,
+    "field_lab_drop": 0.6611,
+    "aug_field_top1": 0.5833,
+    "aug_lab_top1": 0.7167,
+    "shipped_fptr": 0.0,
+    "shipped_ood_rejection": 1.0,
+    "shipped_field_coverage": 0.08888888888888889,
+    "shipped_field_selective_accuracy": 1.0,
+    "shipped_usable_coverage": 0.18604651162790697,
+    "shipped_usable_selective_accuracy": 1.0,
+    "quant_drop_int8": 0.0,
+    "quant_drop_int4": 0.0714,
+    "model_bytes_int8": 260,
+    "under_15mb": true
+  },
+  "systems": {
+    "lab_argmax": {
+      "lab_top1": 0.9778,
+      "field_top1": 0.3167,
+      "field_lab_drop": 0.6611,
+      "fptr_field_and_ood": 0.8434,
+      "ood_rejection": 0.0,
+      "field_selective": {
+        "coverage": 1.0,
+        "selective_accuracy": 0.31666666666666665,
+        "advised": 180
+      },
+      "field_usable": {
+        "n": 86,
+        "top1": 0.3372,
+        "coverage": 1.0,
+        "selective_accuracy": 0.3372093023255814,
+        "advised": 86,
+        "fptr": 0.6628
+      },
+      "ood_by_label": {
+        "grass_mat": {
+          "n": 36,
+          "rejection": 0.0,
+          "fptr": 1.0
+        },
+        "shadow": {
+          "n": 36,
+          "rejection": 0.0,
+          "fptr": 1.0
+        },
+        "sky": {
+          "n": 36,
+          "rejection": 0.0,
+          "fptr": 1.0
+        },
+        "soil": {
+          "n": 36,
+          "rejection": 0.0,
+          "fptr": 1.0
+        },
+        "unseen_magenta": {
+          "n": 36,
+          "rejection": 0.0,
+          "fptr": 1.0
+        },
+        "weed_patchy": {
+          "n": 36,
+          "rejection": 0.0,
+          "fptr": 1.0
+        }
+      }
+    },
+    "lab_gated": {
+      "lab_top1": 0.9778,
+      "field_top1": 0.3167,
+      "field_lab_drop": 0.6611,
+      "fptr_field_and_ood": 0.0,
+      "ood_rejection": 1.0,
+      "field_selective": {
+        "coverage": 0.08888888888888889,
+        "selective_accuracy": 1.0,
+        "advised": 16
+      },
+      "field_usable": {
+        "n": 86,
+        "top1": 0.3372,
+        "coverage": 0.18604651162790697,
+        "selective_accuracy": 1.0,
+        "advised": 16,
+        "fptr": 0.0
+      },
+      "ood_by_label": {
+        "grass_mat": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        },
+        "shadow": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        },
+        "sky": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        },
+        "soil": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        },
+        "unseen_magenta": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        },
+        "weed_patchy": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        }
+      }
+    },
+    "aug_argmax": {
+      "lab_top1": 0.7167,
+      "field_top1": 0.5833,
+      "field_lab_drop": 0.1333,
+      "fptr_field_and_ood": 0.5606,
+      "ood_rejection": 0.0,
+      "field_selective": {
+        "coverage": 1.0,
+        "selective_accuracy": 0.5833333333333334,
+        "advised": 180
+      },
+      "field_usable": {
+        "n": 86,
+        "top1": 0.6279,
+        "coverage": 1.0,
+        "selective_accuracy": 0.627906976744186,
+        "advised": 86,
+        "fptr": 0.1628
+      },
+      "ood_by_label": {
+        "grass_mat": {
+          "n": 36,
+          "rejection": 0.0,
+          "fptr": 1.0
+        },
+        "shadow": {
+          "n": 36,
+          "rejection": 0.0,
+          "fptr": 1.0
+        },
+        "sky": {
+          "n": 36,
+          "rejection": 0.0,
+          "fptr": 0.0
+        },
+        "soil": {
+          "n": 36,
+          "rejection": 0.0,
+          "fptr": 1.0
+        },
+        "unseen_magenta": {
+          "n": 36,
+          "rejection": 0.0,
+          "fptr": 1.0
+        },
+        "weed_patchy": {
+          "n": 36,
+          "rejection": 0.0,
+          "fptr": 1.0
+        }
+      }
+    },
+    "aug_gated": {
+      "lab_top1": 0.7167,
+      "field_top1": 0.5833,
+      "field_lab_drop": 0.1333,
+      "fptr_field_and_ood": 0.0227,
+      "ood_rejection": 1.0,
+      "field_selective": {
+        "coverage": 0.29444444444444445,
+        "selective_accuracy": 0.660377358490566,
+        "advised": 53
+      },
+      "field_usable": {
+        "n": 86,
+        "top1": 0.6279,
+        "coverage": 0.6162790697674418,
+        "selective_accuracy": 0.660377358490566,
+        "advised": 53,
+        "fptr": 0.1047
+      },
+      "ood_by_label": {
+        "grass_mat": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        },
+        "shadow": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        },
+        "sky": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        },
+        "soil": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        },
+        "unseen_magenta": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        },
+        "weed_patchy": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        }
+      }
+    },
+    "aug_gated_int8": {
+      "lab_top1": 0.6889,
+      "field_top1": 0.5889,
+      "field_lab_drop": 0.1,
+      "fptr_field_and_ood": 0.0227,
+      "ood_rejection": 1.0,
+      "field_selective": {
+        "coverage": 0.29444444444444445,
+        "selective_accuracy": 0.660377358490566,
+        "advised": 53
+      },
+      "field_usable": {
+        "n": 86,
+        "top1": 0.6279,
+        "coverage": 0.6162790697674418,
+        "selective_accuracy": 0.660377358490566,
+        "advised": 53,
+        "fptr": 0.1047
+      },
+      "ood_by_label": {
+        "grass_mat": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        },
+        "shadow": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        },
+        "sky": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        },
+        "soil": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        },
+        "unseen_magenta": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        },
+        "weed_patchy": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        }
+      }
+    },
+    "aug_gated_int4": {
+      "lab_top1": 0.8556,
+      "field_top1": 0.5944,
+      "field_lab_drop": 0.2611,
+      "fptr_field_and_ood": 0.0177,
+      "ood_rejection": 1.0,
+      "field_selective": {
+        "coverage": 0.28888888888888886,
+        "selective_accuracy": 0.6730769230769231,
+        "advised": 52
+      },
+      "field_usable": {
+        "n": 86,
+        "top1": 0.6395,
+        "coverage": 0.6046511627906976,
+        "selective_accuracy": 0.6730769230769231,
+        "advised": 52,
+        "fptr": 0.0814
+      },
+      "ood_by_label": {
+        "grass_mat": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        },
+        "shadow": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        },
+        "sky": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        },
+        "soil": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        },
+        "unseen_magenta": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        },
+        "weed_patchy": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        }
+      }
+    },
+    "lab_gated_int8": {
+      "lab_top1": 0.9778,
+      "field_top1": 0.3167,
+      "field_lab_drop": 0.6611,
+      "fptr_field_and_ood": 0.0,
+      "ood_rejection": 1.0,
+      "field_selective": {
+        "coverage": 0.08888888888888889,
+        "selective_accuracy": 1.0,
+        "advised": 16
+      },
+      "field_usable": {
+        "n": 86,
+        "top1": 0.3372,
+        "coverage": 0.18604651162790697,
+        "selective_accuracy": 1.0,
+        "advised": 16,
+        "fptr": 0.0
+      },
+      "ood_by_label": {
+        "grass_mat": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        },
+        "shadow": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        },
+        "sky": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        },
+        "soil": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        },
+        "unseen_magenta": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        },
+        "weed_patchy": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        }
+      }
+    },
+    "lab_gated_int4": {
+      "lab_top1": 0.9667,
+      "field_top1": 0.2833,
+      "field_lab_drop": 0.6833,
+      "fptr_field_and_ood": 0.0025,
+      "ood_rejection": 1.0,
+      "field_selective": {
+        "coverage": 0.07777777777777778,
+        "selective_accuracy": 0.9285714285714286,
+        "advised": 14
+      },
+      "field_usable": {
+        "n": 86,
+        "top1": 0.2907,
+        "coverage": 0.16279069767441862,
+        "selective_accuracy": 0.9285714285714286,
+        "advised": 14,
+        "fptr": 0.0116
+      },
+      "ood_by_label": {
+        "grass_mat": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        },
+        "shadow": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        },
+        "sky": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        },
+        "soil": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        },
+        "unseen_magenta": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        },
+        "weed_patchy": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        }
+      }
+    }
+  },
+  "confidence_sweep_lab_gated": {
+    "0.40": {
+      "n_lab": 180,
+      "n_field": 180,
+      "n_ood": 216,
+      "lab_top1": 0.9778,
+      "field_top1": 0.3167,
+      "field_lab_drop": 0.6611,
+      "fptr_field_and_ood": 0.0,
+      "fptr_field": 0.0,
+      "fptr_ood": 0.0,
+      "ood_rejection": 1.0,
+      "field_selective": {
+        "coverage": 0.08888888888888889,
+        "selective_accuracy": 1.0,
+        "advised": 16
+      },
+      "field_usable": {
+        "n": 86,
+        "top1": 0.3372,
+        "coverage": 0.18604651162790697,
+        "selective_accuracy": 1.0,
+        "advised": 16,
+        "fptr": 0.0
+      },
+      "lab_selective": {
+        "coverage": 0.9722222222222222,
+        "selective_accuracy": 1.0,
+        "advised": 175
+      },
+      "reason_counts_field_and_ood": {
+        "blur": 166,
+        "symptom": 78,
+        "low_contrast": 95,
+        "no_leaf": 167,
+        "glare": 46,
+        "ood": 4,
+        "not_single_leaf": 36,
+        "dark": 36
+      },
+      "ood_by_label": {
+        "grass_mat": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        },
+        "shadow": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        },
+        "sky": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        },
+        "soil": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        },
+        "unseen_magenta": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        },
+        "weed_patchy": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        }
+      }
+    },
+    "0.50": {
+      "n_lab": 180,
+      "n_field": 180,
+      "n_ood": 216,
+      "lab_top1": 0.9778,
+      "field_top1": 0.3167,
+      "field_lab_drop": 0.6611,
+      "fptr_field_and_ood": 0.0,
+      "fptr_field": 0.0,
+      "fptr_ood": 0.0,
+      "ood_rejection": 1.0,
+      "field_selective": {
+        "coverage": 0.08888888888888889,
+        "selective_accuracy": 1.0,
+        "advised": 16
+      },
+      "field_usable": {
+        "n": 86,
+        "top1": 0.3372,
+        "coverage": 0.18604651162790697,
+        "selective_accuracy": 1.0,
+        "advised": 16,
+        "fptr": 0.0
+      },
+      "lab_selective": {
+        "coverage": 0.9722222222222222,
+        "selective_accuracy": 1.0,
+        "advised": 175
+      },
+      "reason_counts_field_and_ood": {
+        "blur": 166,
+        "symptom": 78,
+        "low_contrast": 95,
+        "no_leaf": 167,
+        "glare": 46,
+        "ood": 4,
+        "not_single_leaf": 36,
+        "dark": 36
+      },
+      "ood_by_label": {
+        "grass_mat": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        },
+        "shadow": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        },
+        "sky": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        },
+        "soil": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        },
+        "unseen_magenta": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        },
+        "weed_patchy": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        }
+      }
+    },
+    "0.60": {
+      "n_lab": 180,
+      "n_field": 180,
+      "n_ood": 216,
+      "lab_top1": 0.9778,
+      "field_top1": 0.3167,
+      "field_lab_drop": 0.6611,
+      "fptr_field_and_ood": 0.0,
+      "fptr_field": 0.0,
+      "fptr_ood": 0.0,
+      "ood_rejection": 1.0,
+      "field_selective": {
+        "coverage": 0.08888888888888889,
+        "selective_accuracy": 1.0,
+        "advised": 16
+      },
+      "field_usable": {
+        "n": 86,
+        "top1": 0.3372,
+        "coverage": 0.18604651162790697,
+        "selective_accuracy": 1.0,
+        "advised": 16,
+        "fptr": 0.0
+      },
+      "lab_selective": {
+        "coverage": 0.9722222222222222,
+        "selective_accuracy": 1.0,
+        "advised": 175
+      },
+      "reason_counts_field_and_ood": {
+        "blur": 166,
+        "symptom": 78,
+        "low_contrast": 95,
+        "no_leaf": 167,
+        "glare": 46,
+        "ood": 4,
+        "low_confidence": 1,
+        "not_single_leaf": 36,
+        "dark": 36
+      },
+      "ood_by_label": {
+        "grass_mat": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        },
+        "shadow": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        },
+        "sky": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        },
+        "soil": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        },
+        "unseen_magenta": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        },
+        "weed_patchy": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        }
+      }
+    },
+    "0.75": {
+      "n_lab": 180,
+      "n_field": 180,
+      "n_ood": 216,
+      "lab_top1": 0.9778,
+      "field_top1": 0.3167,
+      "field_lab_drop": 0.6611,
+      "fptr_field_and_ood": 0.0,
+      "fptr_field": 0.0,
+      "fptr_ood": 0.0,
+      "ood_rejection": 1.0,
+      "field_selective": {
+        "coverage": 0.08333333333333333,
+        "selective_accuracy": 1.0,
+        "advised": 15
+      },
+      "field_usable": {
+        "n": 86,
+        "top1": 0.3372,
+        "coverage": 0.1744186046511628,
+        "selective_accuracy": 1.0,
+        "advised": 15,
+        "fptr": 0.0
+      },
+      "lab_selective": {
+        "coverage": 0.95,
+        "selective_accuracy": 1.0,
+        "advised": 171
+      },
+      "reason_counts_field_and_ood": {
+        "blur": 166,
+        "symptom": 78,
+        "low_contrast": 95,
+        "no_leaf": 167,
+        "glare": 46,
+        "ood": 4,
+        "low_confidence": 3,
+        "not_single_leaf": 36,
+        "dark": 36
+      },
+      "ood_by_label": {
+        "grass_mat": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        },
+        "shadow": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        },
+        "sky": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        },
+        "soil": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        },
+        "unseen_magenta": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        },
+        "weed_patchy": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        }
+      }
+    },
+    "0.90": {
+      "n_lab": 180,
+      "n_field": 180,
+      "n_ood": 216,
+      "lab_top1": 0.9778,
+      "field_top1": 0.3167,
+      "field_lab_drop": 0.6611,
+      "fptr_field_and_ood": 0.0,
+      "fptr_field": 0.0,
+      "fptr_ood": 0.0,
+      "ood_rejection": 1.0,
+      "field_selective": {
+        "coverage": 0.07777777777777778,
+        "selective_accuracy": 1.0,
+        "advised": 14
+      },
+      "field_usable": {
+        "n": 86,
+        "top1": 0.3372,
+        "coverage": 0.16279069767441862,
+        "selective_accuracy": 1.0,
+        "advised": 14,
+        "fptr": 0.0
+      },
+      "lab_selective": {
+        "coverage": 0.8722222222222222,
+        "selective_accuracy": 1.0,
+        "advised": 157
+      },
+      "reason_counts_field_and_ood": {
+        "blur": 166,
+        "symptom": 78,
+        "low_contrast": 95,
+        "no_leaf": 167,
+        "glare": 46,
+        "ood": 4,
+        "low_confidence": 5,
+        "not_single_leaf": 36,
+        "dark": 36
+      },
+      "ood_by_label": {
+        "grass_mat": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        },
+        "shadow": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        },
+        "sky": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        },
+        "soil": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        },
+        "unseen_magenta": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        },
+        "weed_patchy": {
+          "n": 36,
+          "rejection": 1.0,
+          "fptr": 0.0
+        }
+      }
+    }
+  },
+  "footprint": {
+    "float32_bytes": 1960,
+    "int8_bytes": 260,
+    "int4_bytes": 140,
+    "parameters": 245,
+    "python_ms_per_image": 0.014,
+    "input": "32x32 RGB",
+    "note": "Bytes are the shipped weights, not a MobileNet file. The phone page times the same int8 network in the browser."
+  },
+  "question": "How much does confidence-threshold gating combined with domain-specific image quality filtering reduce false-positive treatment recommendations on noisy field photos, compared with a standard lab-trained classifier?"
+}

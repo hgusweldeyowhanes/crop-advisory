@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#163024" />
+  <title>Buna Guard</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/icons/icon-192.png" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div>
+        <p class="kicker" data-i18n="kicker">Offline · Coffee · Ethiopia</p>
+        <h1 data-i18n="title">Buna Guard</h1>
+        <p class="sub" data-i18n="sub">Scan a coffee leaf on the phone. Treatment cards stay on the device.</p>
+      </div>
+      <div class="tools">
+        <span id="net" class="pill">…</span>
+        <button id="lang" class="lang" type="button">አማ</button>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Sections">
+      <button type="button" class="on" data-tab="scan" data-i18n="tabScan">Scan</button>
+      <button type="button" data-tab="guide" data-i18n="tabGuide">Guide</button>
+      <button type="button" data-tab="queue" data-i18n="tabQueue">Queue</button>
+      <button type="button" data-tab="study" data-i18n="tabStudy">Study</button>
+    </nav>
+
+    <section id="scan" class="panel on">
+      <div class="finder">
+        <div class="corners" aria-hidden="true"><span class="tl"></span><span class="tr"></span><span class="bl"></span><span class="br"></span></div>
+        <img id="preview" alt="" hidden />
+        <div class="empty" id="empty">
+          <p data-i18n="empty">Point the camera at one leaf or one berry cluster. Avoid glare and blur.</p>
+        </div>
+      </div>
+      <div class="actions">
+        <label class="file primary">
+          <span data-i18n="shoot">Take a photo</span>
+          <input id="file" type="file" accept="image/*" capture="environment" />
+        </label>
+      </div>
+      <div class="samples" id="samples"></div>
+      <div id="result" aria-live="polite"></div>
+    </section>
+
+    <section id="guide" class="panel">
+      <input id="query" class="search" type="search" data-i18n-placeholder="search" placeholder="Search rust, berry, miner…" />
+      <div id="hits"></div>
+      <div id="guide-list"></div>
+    </section>
+
+    <section id="queue" class="panel">
+      <p class="muted" data-i18n="queueHelp">Uncertain scans wait here until the phone has a signal.</p>
+      <div class="actions">
+        <button id="sync" class="primary" type="button" data-i18n="sync">Send to agronomist</button>
+      </div>
+      <div id="queue-list"></div>
+      <h2 class="sub" data-i18n="inbox">Inbox on this computer</h2>
+      <div id="inbox"></div>
+    </section>
+
+    <section id="study" class="panel">
+      <p class="muted" id="question"></p>
+      <div id="study-table"></div>
+      <div class="actions bench">
+        <button id="bench" class="ghost" type="button" data-i18n="bench">Time this phone</button>
+      </div>
+      <p id="bench-out" class="note"></p>
+    </section>
+
+    <p class="note" data-i18n="disclaimer">Educational summary of common extension practice. Confirm any spray with your local agriculture office. Doses are never guessed here.</p>
+  </div>
+  <canvas id="frame" width="96" height="96" hidden></canvas>
+  <script src="/infer.js?v=5"></script>
+  <script src="/rag.js?v=5"></script>
+  <script src="/db.js?v=5"></script>
+  <script src="/app.js?v=5"></script>
+</body>
+</html>

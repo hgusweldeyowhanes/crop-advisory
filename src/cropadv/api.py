@@ -6,7 +6,7 @@ from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from cropadv.queue_store import ReviewQueue
 from cropadv.rag import Retriever
@@ -17,15 +17,22 @@ QUEUE_PATH = ROOT / "data" / "inbox.sqlite"
 
 
 class CaseIn(BaseModel):
-    id: str | None = None
-    created_at: str | None = None
-    label: str | None = None
-    confidence: float | None = None
-    reasons: list[str] = Field(default_factory=list)
-    note: str = ""
-    lang: str = "en"
+    id: str | None = Field(default=None, max_length=80)
+    created_at: str | None = Field(default=None, max_length=40)
+    label: str | None = Field(default=None, max_length=40)
+    confidence: float | None = Field(default=None, ge=0, le=1)
+    reasons: list[str] = Field(default_factory=list, max_length=12)
+    note: str = Field(default="", max_length=500)
+    lang: str = Field(default="en", max_length=8)
     quality: dict = Field(default_factory=dict)
-    thumbnail: str | None = None
+    thumbnail: str | None = Field(default=None, max_length=300_000)
+
+    @field_validator("reasons")
+    @classmethod
+    def short_reasons(cls, reasons: list[str]) -> list[str]:
+        if any(len(reason) > 40 for reason in reasons):
+            raise ValueError("reason is too long")
+        return reasons
 
 
 def build_app(queue_path: Path | None = None, web_dir: Path | None = None) -> FastAPI:
@@ -41,8 +48,9 @@ def build_app(queue_path: Path | None = None, web_dir: Path | None = None) -> Fa
         return {"ok": True, "service": "buna-guard"}
 
     @app.get("/v1/search")
-    def search(q: str, limit: int = 5) -> dict:
-        return {"query": q, "hits": retriever.search(q, limit=limit)}
+    def search(q: str = "", limit: int = 5) -> dict:
+        capped = max(1, min(limit, 20))
+        return {"query": q, "hits": retriever.search(q, limit=capped)}
 
     @app.post("/v1/cases")
     def add_case(body: CaseIn) -> dict:

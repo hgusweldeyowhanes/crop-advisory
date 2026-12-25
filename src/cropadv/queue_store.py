@@ -36,6 +36,11 @@ class ReviewQueue:
 
     def add(self, payload: dict, case_id: str | None = None) -> dict:
         case_id = case_id or f"case_{uuid4().hex[:12]}"
+        existing = self._db.execute("select payload, status from cases where id = ?", (case_id,)).fetchone()
+        if existing is not None:
+            item = json.loads(existing["payload"])
+            item["status"] = existing["status"]
+            return item
         record = {
             "id": case_id,
             "created_at": payload.get("created_at") or utc_now(),

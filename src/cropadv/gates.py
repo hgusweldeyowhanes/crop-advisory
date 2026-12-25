@@ -2,7 +2,7 @@
 
 Order of checks:
 1. Exposure, blur, glare, and contrast.
-2. Framing: one leaf or one berry cluster in the center.
+2. Framing: one coffee leaf in the center.
 3. Confidence and the gap between the top two classes.
 4. Distance from the lab prototypes of the pooled features.
 5. A symptom floor, so a disease name requires the matching mark.

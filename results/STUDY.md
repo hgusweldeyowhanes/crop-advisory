@@ -15,9 +15,9 @@ Both rows use the lab-trained network. The gated row adds blur, light, framing, 
 
 False-positive treatment rate change: +0.843 (positive means fewer bad spray cards).
 
-## Shipped phone model
+## Synthetic study model
 
-The phone runs the lab-trained network at int8, with the same gates. Field-augmented training is reported above as `aug_*` and is not the shipped weights.
+These numbers are the lab-trained int8 network used in the study. The phone page loads the separate BRACOL color-grid model. Field-augmented training is reported above as `aug_*`.
 
 - False-positive treatment rate: 0.000
 - OOD rejection: 1.000

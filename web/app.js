@@ -7,7 +7,7 @@ const STRINGS = {
     tabGuide: "Guide",
     tabQueue: "Queue",
     tabStudy: "Study",
-    empty: "Point the camera at one leaf or one berry cluster. Avoid glare and blur.",
+    empty: "Point the camera at one coffee leaf. Avoid glare and blur.",
     shoot: "Take a photo",
     search: "Search rust, berry, miner…",
     queueHelp: "Uncertain scans wait here until the phone has a signal.",
@@ -26,6 +26,7 @@ const STRINGS = {
     synced: "Sent.",
     syncFail: "Still offline. The case stays on this phone.",
     noQueue: "No scans are waiting.",
+    remove: "Delete",
     noInbox: "The inbox is empty, or this phone cannot reach the server.",
     confidence: "Confidence",
     samples: {
@@ -43,8 +44,10 @@ const STRINGS = {
       bright: "The photo is washed out. Shoot in open shade.",
       glare: "Sun glare covers the leaf. Turn the leaf and retake it.",
       low_contrast: "The photo is flat. Fill the frame with the leaf.",
-      no_leaf: "No coffee leaf or berry cluster is in the frame.",
-      not_single_leaf: "Frame one leaf or one berry cluster, not a whole thicket.",
+      no_leaf: "No coffee leaf is in the frame.",
+      not_single_leaf: "Frame one leaf, not a whole thicket.",
+      bad_photo: "This file is not a photo the scanner can read.",
+      no_card: "No advice card matches this result. The scan was not treated.",
       low_confidence: "The model is not sure.",
       low_margin: "Two problems look equally likely.",
       ood: "This photo does not match a known coffee problem.",
@@ -59,7 +62,7 @@ const STRINGS = {
     tabGuide: "መመሪያ",
     tabQueue: "ወረፋ",
     tabStudy: "ጥናት",
-    empty: "ካሜራውን ወደ አንድ ቅጠል ወይም አንድ የፍሬ ስብስብ ይጠቁሙ። ነጸብራቅን እና ደብዛዛን ያስወግዱ።",
+    empty: "ካሜራውን ወደ አንድ የቡና ቅጠል ይጠቁሙ። ነጸብራቅን እና ደብዛዛን ያስወግዱ።",
     shoot: "ፎቶ ያንሱ",
     search: "ዝገት፣ ፍሬ፣ ቆፋሪ ይፈልጉ…",
     queueHelp: "እርግጠኛ ያልሆኑ ቅኝቶች ምልክት እስኪኖር ድረስ እዚህ ይጠብቃሉ።",
@@ -78,6 +81,7 @@ const STRINGS = {
     synced: "ተልኳል።",
     syncFail: "አሁንም ከመስመር ውጭ ነው። ጉዳዩ በዚህ ስልክ ላይ ይቆያል።",
     noQueue: "የሚጠብቅ ቅኝት የለም።",
+    remove: "ሰርዝ",
     noInbox: "የገቡ የሉም፣ ወይም ስልኩ አገልጋዩን አላገኘውም።",
     confidence: "እርግጠኝነት",
     samples: {
@@ -95,8 +99,10 @@ const STRINGS = {
       bright: "ፎቶው በጣም ነጭ ነው። በጥላ ውስጥ ያንሱ።",
       glare: "የፀሐይ ነጸብራቅ ቅጠሉን ሸፍኗል። አቅጣጫ ቀይረው እንደገና ያንሱ።",
       low_contrast: "ፎቶው ጠፍጣፋ ነው። መስኮቱን በቅጠሉ ይሙሉ።",
-      no_leaf: "በመስኮቱ ውስጥ የቡና ቅጠል ወይም የፍሬ ስብስብ የለም።",
-      not_single_leaf: "አንድ ቅጠል ወይም አንድ የፍሬ ስብስብ ብቻ ያስገቡ።",
+      no_leaf: "በመስኮቱ ውስጥ የቡና ቅጠል የለም።",
+      not_single_leaf: "አንድ ቅጠል ብቻ ያስገቡ።",
+      bad_photo: "ይህ ፋይል ስካነሩ ሊያነበው የሚችል ፎቶ አይደለም።",
+      no_card: "ለዚህ ውጤት የምክር ካርድ የለም። ቅኝቱ አልታከመም።",
       low_confidence: "ሞዴሉ እርግጠኛ አይደለም።",
       low_margin: "ሁለት ችግሮች እኩል ይመስላሉ።",
       ood: "ይህ ፎቶ የታወቀ የቡና ችግር አይመስልም።",
@@ -115,6 +121,14 @@ const state = {
 };
 
 const text = (key) => STRINGS[state.lang][key];
+
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
 
 function labelName(id) {
   const card = state.index && BunaRag.cardFor(state.index, id);
@@ -191,7 +205,12 @@ function frameFromImage(image) {
 async function loadUrl(url) {
   const image = new Image();
   image.src = url;
-  await image.decode();
+  try {
+    await image.decode();
+  } catch (error) {
+    document.getElementById("result").innerHTML = cardShell("wait", text("retake"), `<li>${escapeHtml(text("bad_photo"))}</li>`);
+    return;
+  }
   showPreview(url);
   const frame = frameFromImage(image);
   const size = frameSize();
@@ -220,31 +239,35 @@ function renderDecision(decision) {
     host.innerHTML = cardShell(
       "wait",
       strings.retake,
-      decision.reasons.map((reason) => `<li>${strings.reasons[reason] || reason}</li>`).join("")
+      decision.reasons.map((reason) => `<li>${escapeHtml(strings.reasons[reason] || reason)}</li>`).join("")
     );
     return;
   }
   if (decision.action === "review") {
-    const lines = decision.reasons.map((reason) => `<li>${strings.reasons[reason] || reason}</li>`).join("");
-    host.innerHTML = cardShell("wait", strings.review, `${lines}<p>${strings.queued}</p>`);
+    const lines = decision.reasons.map((reason) => `<li>${escapeHtml(strings.reasons[reason] || reason)}</li>`).join("");
+    host.innerHTML = cardShell("wait", strings.review, `${lines}<p>${escapeHtml(strings.queued)}</p>`);
     return;
   }
   const card = BunaRag.cardFor(state.index, decision.label);
+  if (!card) {
+    host.innerHTML = cardShell("wait", strings.review, `<li>${escapeHtml(strings.no_card)}</li>`);
+    return;
+  }
   const lang = state.lang;
   const name = card[`name_${lang}`];
-  const steps = (key) => (card[`${key}_${lang}`] || []).map((line) => `<li>${line}</li>`).join("");
+  const steps = (key) => (card[`${key}_${lang}`] || []).map((line) => `<li>${escapeHtml(line)}</li>`).join("");
   const stamp = decision.treatment ? "disease" : "ok";
   host.innerHTML = `
     <article class="card">
-      <span class="stamp ${stamp}">${Math.round(decision.confidence * 100)}% ${strings.confidence}</span>
-      <h2>${name}</h2>
-      <p class="pathogen">${card[`pathogen_${lang}`]}</p>
-      <p class="section-label">${strings.organic}</p>
+      <span class="stamp ${stamp}">${Math.round(decision.confidence * 100)}% ${escapeHtml(strings.confidence)}</span>
+      <h2>${escapeHtml(name)}</h2>
+      <p class="pathogen">${escapeHtml(card[`pathogen_${lang}`])}</p>
+      <p class="section-label">${escapeHtml(strings.organic)}</p>
       <ol>${steps("organic")}</ol>
-      <p class="section-label">${strings.chemical}</p>
+      <p class="section-label">${escapeHtml(strings.chemical)}</p>
       <ol>${steps("chemical")}</ol>
-      <p class="section-label">${strings.safety}</p>
-      <p class="safety">${card[`safety_${lang}`]}</p>
+      <p class="section-label">${escapeHtml(strings.safety)}</p>
+      <p class="safety">${escapeHtml(card[`safety_${lang}`])}</p>
     </article>`;
 }
 
@@ -279,11 +302,13 @@ async function renderQueue() {
   host.innerHTML = rows
     .map((row) => {
       const reasons = (row.reasons || []).map((reason) => STRINGS[state.lang].reasons[reason] || reason).join(" ");
+      const thumb = typeof row.thumbnail === "string" && row.thumbnail.startsWith("data:image/") ? row.thumbnail : "";
       return `<article class="queue-item">
-        <img alt="" src="${row.thumbnail || ""}" />
+        <img alt="" src="${escapeHtml(thumb)}" />
         <div>
-          <strong>${labelName(row.label)}</strong>
-          <div class="muted">${row.status} · ${reasons}</div>
+          <strong>${escapeHtml(labelName(row.label))}</strong>
+          <div class="muted">${escapeHtml(row.status)} · ${escapeHtml(reasons)}</div>
+          <button type="button" class="ghost" data-delete="${escapeHtml(row.id)}">${escapeHtml(text("remove"))}</button>
         </div>
       </article>`;
     })
@@ -324,7 +349,7 @@ async function renderInbox() {
     const cases = payload.cases || [];
     host.innerHTML = cases.length
       ? cases
-          .map((row) => `<article class="hit"><strong>${labelName(row.label)}</strong><div class="muted">${row.status} · ${(row.reasons || []).join(", ")}</div></article>`)
+          .map((row) => `<article class="hit"><strong>${escapeHtml(labelName(row.label))}</strong><div class="muted">${escapeHtml(row.status)} · ${escapeHtml((row.reasons || []).join(", "))}</div></article>`)
           .join("")
       : `<p class="muted">${text("noInbox")}</p>`;
   } catch (error) {
@@ -339,7 +364,7 @@ function renderGuide(query) {
   if (query) {
     const found = BunaRag.search(state.index, query, 4);
     hits.innerHTML = found
-      .map((hit) => `<article class="hit"><small>${state.lang === "am" ? hit.title_am : hit.title_en} · ${hit.section}</small><div>${hit.text}</div></article>`)
+      .map((hit) => `<article class="hit"><small>${escapeHtml(state.lang === "am" ? hit.title_am : hit.title_en)} · ${escapeHtml(hit.section)}</small><div>${escapeHtml(hit.text)}</div></article>`)
       .join("");
   } else {
     hits.innerHTML = "";
@@ -348,7 +373,7 @@ function renderGuide(query) {
     .map((card) => {
       const name = card[state.lang === "am" ? "name_am" : "name_en"];
       const sign = (card[state.lang === "am" ? "signs_am" : "signs_en"] || [])[0] || "";
-      return `<article class="hit"><strong>${name}</strong><div>${sign}</div></article>`;
+      return `<article class="hit"><strong>${escapeHtml(name)}</strong><div>${escapeHtml(sign)}</div></article>`;
     })
     .join("");
 }
@@ -368,7 +393,7 @@ function renderStudy(study) {
       <thead><tr><th>System</th><th>FP treat</th><th>OOD reject</th><th>Lab</th><th>Field</th><th>Drop</th></tr></thead>
       <tbody>${body}</tbody>
     </table>
-    <p class="note">Int8 weights: ${study.footprint.int8_bytes} bytes. Python forward: ${study.footprint.python_ms_per_image} ms.</p>`;
+    <p class="note">Study int8 weights: ${study.footprint.int8_bytes} bytes. The phone loads the BRACOL color-grid model, not this study file. Python forward: ${study.footprint.python_ms_per_image} ms.</p>`;
 }
 
 async function benchmark() {
@@ -410,6 +435,12 @@ function bind() {
   });
   document.getElementById("query").addEventListener("input", (event) => renderGuide(event.target.value.trim()));
   document.getElementById("sync").addEventListener("click", syncQueue);
+  document.getElementById("queue-list").addEventListener("click", async (event) => {
+    const button = event.target.closest("[data-delete]");
+    if (!button) return;
+    await BunaDb.deleteCase(button.dataset.delete);
+    await renderQueue();
+  });
   document.getElementById("bench").addEventListener("click", benchmark);
   window.addEventListener("online", setNet);
   window.addEventListener("offline", setNet);
@@ -419,7 +450,7 @@ bind();
 applyLanguage();
 setNet();
 loadModel().catch((error) => {
-  document.getElementById("result").innerHTML = `<article class="card"><p>${error.message}</p></article>`;
+  document.getElementById("result").innerHTML = `<article class="card"><p>${escapeHtml(error.message)}</p></article>`;
 });
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("/sw.js").catch(() => {});

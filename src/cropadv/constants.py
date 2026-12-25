@@ -33,7 +33,7 @@ TRAIN_SEED = 2026
 CAL_SEED = 2027
 TEST_SEED = 2028
 
-# Framing rules for a close-up of one leaf or one berry cluster.
+# Framing rules for a close-up of one coffee leaf.
 # They are protocol constants, not fit on the test split.
 CENTER_PLANT_MIN = 0.45
 BORDER_PLANT_MAX = 0.70
@@ -56,8 +56,8 @@ REASONS = {
     "bright": "The photo is washed out.",
     "glare": "Sun glare covers the leaf.",
     "low_contrast": "The photo has too little contrast.",
-    "no_leaf": "No coffee leaf or berry cluster is in the frame.",
-    "not_single_leaf": "Frame one leaf or one berry cluster, not a whole thicket.",
+    "no_leaf": "No coffee leaf is in the frame.",
+    "not_single_leaf": "Frame one leaf, not a whole thicket.",
     "low_confidence": "The model is not sure.",
     "low_margin": "Two problems look equally likely.",
     "ood": "This photo does not match a known coffee problem.",

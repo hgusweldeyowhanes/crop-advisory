@@ -370,7 +370,7 @@ def _footprint(net: TinyLeafNet, photos) -> dict:
         "parameters": int(net.w.size + net.b.size),
         "python_ms_per_image": round(per_image_ms, 3),
         "input": "32x32 RGB",
-        "note": "Bytes are the shipped weights, not a MobileNet file. The phone page times the same int8 network in the browser.",
+        "note": "Bytes are the synthetic study weights, not the BRACOL phone model and not a MobileNet file.",
     }
 
 
@@ -537,9 +537,9 @@ def _study_markdown(summary: dict) -> str:
         "",
         f"False-positive treatment rate change: {primary['fptr_reduction']:+.3f} (positive means fewer bad spray cards).",
         "",
-        "## Shipped phone model",
+        "## Synthetic study model",
         "",
-        "The phone runs the lab-trained network at int8, with the same gates. Field-augmented training is reported above as `aug_*` and is not the shipped weights.",
+        "These numbers are the lab-trained int8 network used in the study. The phone page loads the separate BRACOL color-grid model. Field-augmented training is reported above as `aug_*`.",
         "",
         f"- False-positive treatment rate: {primary['shipped_fptr']:.3f}",
         f"- OOD rejection: {primary['shipped_ood_rejection']:.3f}",

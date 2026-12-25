@@ -814,7 +814,7 @@
     "parameters": 245,
     "python_ms_per_image": 0.014,
     "input": "32x32 RGB",
-    "note": "Bytes are the shipped weights, not a MobileNet file. The phone page times the same int8 network in the browser."
+    "note": "Bytes are the synthetic study weights, not the BRACOL phone model and not a MobileNet file."
   },
   "question": "How much does confidence-threshold gating combined with domain-specific image quality filtering reduce false-positive treatment recommendations on noisy field photos, compared with a standard lab-trained classifier?"
 }

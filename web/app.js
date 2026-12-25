@@ -390,7 +390,7 @@ function renderStudy(study) {
       <thead><tr><th>System</th><th>FP treat</th><th>OOD reject</th><th>Lab</th><th>Field</th><th>Drop</th></tr></thead>
       <tbody>${body}</tbody>
     </table>
-    <p class="note">Int8 weights: ${study.footprint.int8_bytes} bytes. Python forward: ${study.footprint.python_ms_per_image} ms.</p>`;
+    <p class="note">Study int8 weights: ${study.footprint.int8_bytes} bytes. The phone loads the BRACOL color-grid model, not this study file. Python forward: ${study.footprint.python_ms_per_image} ms.</p>`;
 }
 
 async function benchmark() {

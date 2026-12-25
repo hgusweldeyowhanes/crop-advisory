@@ -1,12 +1,12 @@
-const CACHE = "bunaguard-v6";
+const CACHE = "bunaguard-v7";
 const FILES = [
   "/",
   "/index.html",
   "/styles.css",
-  "/app.js?v=6",
-  "/infer.js?v=6",
-  "/rag.js?v=6",
-  "/db.js?v=6",
+  "/app.js?v=7",
+  "/infer.js?v=7",
+  "/rag.js?v=7",
+  "/db.js?v=7",
   "/manifest.json",
   "/model/model.json",
   "/kb/manuals.json",

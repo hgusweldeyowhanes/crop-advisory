@@ -42,11 +42,12 @@ pip install -e ".[dev]"
 ```
 
 ```bash
-python -m cropadv.cli eval
 pytest -q
 python -m cropadv.cli serve
 # http://127.0.0.1:8090/
 ```
+
+`eval` is only needed to reproduce the synthetic study. The phone model is already in `web/model/model.json`.
 
 `eval` retrains the synthetic study and rewrites `results/summary.json`, `results/STUDY.md`, and `data/splits/hard_field.jsonl`. It leaves `web/model/model.json` in place when that file is the BRACOL phone model. The checked-in study files are from seed `2028` for the test split. `web/model/model.json` is the file the phone loads. `results/bracol.json` is the training summary from that phone model.
 
@@ -83,4 +84,4 @@ Cards name registered-product practice and the label rate. They do not invent a 
 
 How much does confidence-threshold gating combined with domain-specific image quality filtering reduce false-positive treatment recommendations on noisy field photos, compared with a standard lab-trained classifier?
 
-Reproduce with `python -m cropadv.cli eval`. Thresholds come from lab photos plus unlabeled field frames. The test split is held out.
+Reproduce with `python -m cropadv.cli eval`. Thresholds come from lab photos plus unlabeled field frames. The test split is held out. GitHub Actions runs `pytest -q` on each push and pull request.

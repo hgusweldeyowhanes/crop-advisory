@@ -51,6 +51,14 @@
     return rows;
   }
 
+  async function deleteCase(id) {
+    const db = await open();
+    const tx = db.transaction("queue", "readwrite");
+    tx.objectStore("queue").delete(id);
+    await txDone(tx);
+    db.close();
+  }
+
   async function markSynced(id) {
     const db = await open();
     const tx = db.transaction("queue", "readwrite");
@@ -68,5 +76,5 @@
     db.close();
   }
 
-  return { putCase, allCases, markSynced };
+  return { putCase, allCases, markSynced, deleteCase };
 });

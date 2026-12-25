@@ -9,7 +9,7 @@ import json
 def main() -> None:
     parser = argparse.ArgumentParser(prog="cropadv")
     sub = parser.add_subparsers(dest="cmd", required=True)
-    study = sub.add_parser("eval", help="Train, score the held-out split, export the phone model")
+    study = sub.add_parser("eval", help="Train and score the synthetic study")
     study.add_argument("--quick", action="store_true")
     sub.add_parser("train", help="Same as eval")
     search = sub.add_parser("search", help="Rank advisory cards")

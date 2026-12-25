@@ -250,6 +250,7 @@ html[lang="am"] h1 { font-family: Nyala, "Noto Sans Ethiopic", "Segoe UI", sans-
   padding: 10px 0;
   border-bottom: 1px solid rgba(244, 239, 228, 0.12);
 }
+.queue-item button { margin-top: 6px; }
 .queue-item img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; background: #0c1812; }
 .muted { color: #c9d4cb; font-size: 13px; line-height: 1.4; }
 

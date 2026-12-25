@@ -26,6 +26,7 @@ const STRINGS = {
     synced: "Sent.",
     syncFail: "Still offline. The case stays on this phone.",
     noQueue: "No scans are waiting.",
+    remove: "Delete",
     noInbox: "The inbox is empty, or this phone cannot reach the server.",
     confidence: "Confidence",
     samples: {
@@ -80,6 +81,7 @@ const STRINGS = {
     synced: "ተልኳል።",
     syncFail: "አሁንም ከመስመር ውጭ ነው። ጉዳዩ በዚህ ስልክ ላይ ይቆያል።",
     noQueue: "የሚጠብቅ ቅኝት የለም።",
+    remove: "ሰርዝ",
     noInbox: "የገቡ የሉም፣ ወይም ስልኩ አገልጋዩን አላገኘውም።",
     confidence: "እርግጠኝነት",
     samples: {
@@ -306,6 +308,7 @@ async function renderQueue() {
         <div>
           <strong>${escapeHtml(labelName(row.label))}</strong>
           <div class="muted">${escapeHtml(row.status)} · ${escapeHtml(reasons)}</div>
+          <button type="button" class="ghost" data-delete="${escapeHtml(row.id)}">${escapeHtml(text("remove"))}</button>
         </div>
       </article>`;
     })
@@ -432,6 +435,12 @@ function bind() {
   });
   document.getElementById("query").addEventListener("input", (event) => renderGuide(event.target.value.trim()));
   document.getElementById("sync").addEventListener("click", syncQueue);
+  document.getElementById("queue-list").addEventListener("click", async (event) => {
+    const button = event.target.closest("[data-delete]");
+    if (!button) return;
+    await BunaDb.deleteCase(button.dataset.delete);
+    await renderQueue();
+  });
   document.getElementById("bench").addEventListener("click", benchmark);
   window.addEventListener("online", setNet);
   window.addEventListener("offline", setNet);
